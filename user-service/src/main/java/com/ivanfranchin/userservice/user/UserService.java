@@ -40,9 +40,8 @@ public class UserService {
   public User validateAndGetUserByUsername(String username) {
     return userRepository
         .findByUsername(username)
-        .orElseThrow(
-            () ->
-                new UserNotFoundException(
-                    "User with username '%s' doesn't exist.".formatted(username)));
+        .orElseThrow(() ->
+            new UserNotFoundException(
+                "User with username '%s' doesn't exist.".formatted(username)));
   }
 }
