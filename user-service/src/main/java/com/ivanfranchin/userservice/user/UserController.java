@@ -54,7 +54,7 @@ public class UserController {
       @PathVariable Long id, @Valid @RequestBody UpdateUserRequest updateUserRequest) {
     User user = userService.validateAndGetUserById(id);
     boolean changed = updateUserRequest.hasChanges(user);
-    updateUserRequest.applyTo(user);
+    updateUserRequest.update(user);
     if (changed) {
       user = userService.saveUser(user);
     }

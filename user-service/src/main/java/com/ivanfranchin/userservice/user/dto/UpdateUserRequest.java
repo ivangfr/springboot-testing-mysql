@@ -21,7 +21,7 @@ public record UpdateUserRequest(
         || (birthday() != null && !birthday().equals(user.getBirthday()));
   }
 
-  public void applyTo(User user) {
+  public void update(User user) {
     if (username() != null) {
       user.setUsername(username());
     }

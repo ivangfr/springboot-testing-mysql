@@ -11,3 +11,7 @@ services:
       - 'MYSQL_DATABASE=userdb'
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-u", "root", "--password=$$MYSQL_ROOT_PASSWORD"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
